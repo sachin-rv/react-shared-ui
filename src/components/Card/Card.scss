@@ -1,0 +1,9 @@
+@use '../../styles/variables' as *;
+
+.shop-card {
+  background: $background-color;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  box-shadow: $card-shadow;
+  padding: $spacing-md;
+}
