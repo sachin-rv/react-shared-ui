@@ -1,75 +1,172 @@
-# React + TypeScript + Vite
+# Shop Shared UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A shared React component library for the Shop micro frontend applications.
 
-Currently, two official plugins are available:
+The package provides reusable `Button`, `Card`, and `Loader` components plus the package styles. It is built with React, TypeScript, Vite, and Sass.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requirements
 
-## React Compiler
+- React 18 or React 19
+- React DOM 18 or React DOM 19
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation
 
-## Expanding the ESLint configuration
+Install the package as a local tarball:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install ./shop-shared-ui-1.0.0.tgz
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+For a published package, install it by package name:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install @shop/shared-ui
 ```
+
+## Usage
+
+Import the components and package stylesheet:
+
+```tsx
+import '@shop/shared-ui/style.css';
+import { Button, Card, Loader } from '@shop/shared-ui';
+
+export function CheckoutPreview() {
+  return (
+    <Card className="checkout-card">
+      <Loader />
+      <Button variant="primary" size="large" type="submit">
+        Continue
+      </Button>
+    </Card>
+  );
+}
+```
+
+## Components
+
+### Button
+
+Renders a themed button.
+
+```tsx
+<Button
+  variant="danger"
+  size="small"
+  type="button"
+  disabled={false}
+  className="custom-button"
+  onClick={() => console.log('Clicked')}
+>
+  Delete
+</Button>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | Button content |
+| `variant` | `'primary' \| 'secondary' \| 'danger'` | `'primary'` | Visual style |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Button size |
+| `disabled` | `boolean` | `false` | Disables the button |
+| `onClick` | `() => void` | `undefined` | Click handler |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type |
+| `className` | `string` | `''` | Additional CSS classes |
+
+### Card
+
+Renders a container for grouped content.
+
+```tsx
+<Card className="settings-card">
+  <h2>Settings</h2>
+</Card>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Required | Card content |
+| `className` | `string` | `''` | Additional CSS classes |
+
+### Loader
+
+Renders the shared loading indicator.
+
+```tsx
+<Loader />
+```
+
+The loader has no configurable props.
+
+## Development
+
+### Initial setup
+
+From the repository root, install dependencies from the lockfile:
+
+```bash
+npm ci
+```
+
+The project uses npm scripts for development and package validation.
+
+### Run locally
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Vite prints the local URL in the terminal. Use `npm run preview` to preview a completed build instead.
+
+### Project structure
+
+```text
+src/
+  components/
+    Button/     # Button component and styles
+    Card/       # Card component and styles
+    Loader/     # Loader component
+  styles/       # Shared Sass variables
+  index.ts      # Public package exports
+dist/           # Generated package output
+```
+
+Add new public components under `src/components` and export them from `src/components/index.ts`.
+
+### Validate changes
+
+Run linting and a production build:
+
+```bash
+npm run lint
+npm run build
+```
+
+The build runs TypeScript declaration generation and then creates the Vite library bundle.
+
+### Build and package locally
+
+Build the package and create an installable tarball:
+
+```bash
+npm run build
+npm pack
+```
+
+This creates `shop-shared-ui-1.0.0.tgz`, containing the files from `dist/`.
+
+In another application, install the tarball by relative or absolute path:
+
+```bash
+npm install ../shared-ui/shop-shared-ui-1.0.0.tgz
+```
+
+Repeat `npm run build` and `npm pack`, then reinstall the tarball after making package changes.
+
+## Package Output
+
+The build creates the following package entry points:
+
+- `@shop/shared-ui` - JavaScript bundle and TypeScript declarations
+- `@shop/shared-ui/style.css` - compiled component styles
